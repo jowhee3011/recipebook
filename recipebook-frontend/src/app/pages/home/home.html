@@ -1,0 +1,68 @@
+<!-- Hero Section -->
+<section class="flex flex-col items-center justify-center bg-pink-50 p-8 text-center">
+  <h1 class="text-5xl md:text-6xl font-extrabold mb-4 text-pink-600">Welcome to Crave Lab</h1>
+  <p class="text-gray-700 text-lg md:text-xl mb-6 max-w-2xl">
+    Discover delicious dessert recipes from cakes, cookies, pies, tarts, and more. 
+    Find inspiration for every sweet craving!
+  </p>
+  <img 
+    src="https://static.wixstatic.com/media/nsplsh_53d511acc66747c5802f86d258e6d1b9~mv2.jpg/v1/fill/w_742,h_494,al_c,q_85,usm_0.66_1.00_0.01,enc_auto/nsplsh_53d511acc66747c5802f86d258e6d1b9~mv2.jpg"
+    alt="Delicious Desserts"
+    class="w-full md:w-3/4 rounded-lg shadow-lg mb-6"
+  />
+  <a href="/category/all" 
+     class="px-6 py-3 bg-pink-600 text-white rounded-lg font-semibold hover:bg-pink-700 transition">
+    Browse Recipes
+  </a>
+</section>
+
+<!-- Categories Section -->
+<section class="py-12 bg-white">
+  <h2 class="text-3xl font-bold text-center mb-8">Explore by Category</h2>
+  <div class="grid grid-cols-2 md:grid-cols-6 gap-6 px-4 md:px-16">
+    <a href="/category/cakes" class="bg-pink-100 hover:bg-pink-200 rounded-lg p-4 text-center shadow transition">
+      <img src="https://images.unsplash.com/photo-1604908177520-3b54a1f1a2d6?crop=entropy&cs=tinysrgb&fit=max&h=150&w=150" 
+           alt="Cakes" class="mx-auto mb-2 rounded-full w-32 h-32 object-cover"/>
+      <p class="font-semibold text-lg">Cakes</p>
+    </a>
+    <a href="/category/cookies" class="bg-yellow-100 hover:bg-yellow-200 rounded-lg p-4 text-center shadow transition">
+      <img src="https://images.unsplash.com/photo-1612909361417-1c2c2334ec5b?crop=entropy&cs=tinysrgb&fit=max&h=150&w=150" 
+           alt="Cookies" class="mx-auto mb-2 rounded-full w-32 h-32 object-cover"/>
+      <p class="font-semibold text-lg">Cookies</p>
+    </a>
+        <a href="/category/muffins" class="bg-yellow-100 hover:bg-yellow-200 rounded-lg p-4 text-center shadow transition">
+      <img src="https://images.unsplash.com/photo-1612909361417-1c2c2334ec5b?crop=entropy&cs=tinysrgb&fit=max&h=150&w=150" 
+           alt="Muffins" class="mx-auto mb-2 rounded-full w-32 h-32 object-cover"/>
+      <p class="font-semibold text-lg">Muffins</p>
+    </a>
+    <a href="/category/pies" class="bg-orange-100 hover:bg-orange-200 rounded-lg p-4 text-center shadow transition">
+      <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?crop=entropy&cs=tinysrgb&fit=max&h=150&w=150" 
+           alt="Pies" class="mx-auto mb-2 rounded-full w-32 h-32 object-cover"/>
+      <p class="font-semibold text-lg">Pies</p>
+    </a>
+    <a href="/category/tarts" class="bg-green-100 hover:bg-green-200 rounded-lg p-4 text-center shadow transition">
+      <img src="https://images.unsplash.com/photo-1617196036232-417660d85f05?crop=entropy&cs=tinysrgb&fit=max&h=150&w=150" 
+           alt="Tarts" class="mx-auto mb-2 rounded-full w-32 h-32 object-cover"/>
+      <p class="font-semibold text-lg">Tarts</p>
+    </a>
+    <a href="/category/pastries" class="bg-yellow-100 hover:bg-yellow-200 rounded-lg p-4 text-center shadow transition">
+      <img src="https://images.unsplash.com/photo-1612909361417-1c2c2334ec5b?crop=entropy&cs=tinysrgb&fit=max&h=150&w=150" 
+           alt="Pastries" class="mx-auto mb-2 rounded-full w-32 h-32 object-cover"/>
+      <p class="font-semibold text-lg">Pastries</p>
+    </a>
+  </div>
+</section>
+
+<!-- Featured Recipes Section -->
+<section class="py-12 bg-pink-50">
+  <h2 class="text-3xl font-bold text-center mb-8">Featured Recipes</h2>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8 px-4 md:px-16">
+    <div *ngFor="let recipe of featuredRecipes" class="bg-white rounded-lg shadow-lg overflow-hidden hover:scale-105 transform transition">
+      <img [src]="recipe.imgUrl" [alt]="recipe.name" class="w-full h-48 object-cover"/>
+      <div class="p-4">
+        <h3 class="font-semibold text-xl mb-2">{{ recipe.name }}</h3>
+        <p class="text-gray-600 text-sm">{{ recipe.description }}</p>
+      </div>
+    </div>
+  </div>
+</section>

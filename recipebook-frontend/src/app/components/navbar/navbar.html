@@ -1,0 +1,70 @@
+<!-- <div class="flex px-4 justify-between bg-pink-100 p-2">
+    <nav class="flex gap-x-4 align-middle items-center">
+        <a class="hover:text-gray-800" routerLink="/category/all">All Recipes</a>
+        <a class="hover:text-gray-800" routerLink="/category/cakes">Cakes</a>
+        <a class="hover:text-gray-800" routerLink="/category/cookies">Cookies</a>
+        <a class="hover:text-gray-800" routerLink="/category/muffins">Muffins</a>
+        <a class="hover:text-gray-800" routerLink="/category/pies">Pies</a>
+        <a class="hover:text-gray-800" routerLink="/category/tarts">Tarts</a>
+        <a class="hover:text-gray-800" routerLink="/category/pastries">Pastries</a>
+    </nav>
+    <form class="flex gap-x-2 bg-neutral-50 px-2 py-1 rounded-b-sm outline-none shadow" (ngSubmit)="handleSubmit()">
+        <input
+            type="text"
+            [(ngModel)]="searchQuery"
+            name="search"
+            placeholder="Search recipes..."
+        />
+        <button type="submit" class="align-middle items-center">
+            <mat-icon>search</mat-icon>
+        </button>
+    </form>
+</div> -->
+
+<header class="w-full bg-pink-100 border-b border-pink-100">
+  <div class="flex items-center justify-between px-6 py-3">
+
+    <!-- Navigation -->
+    <nav class="flex items-center gap-6 text-sm text-neutral-600">
+      <a
+        routerLink="/category/all"
+        routerLinkActive="text-neutral-900 font-medium"
+        class="hover:text-neutral-900 transition"
+      >
+        All
+      </a>
+      <a routerLink="/category/cakes" routerLinkActive="text-neutral-900 font-medium" class="hover:text-neutral-900 transition">Cakes</a>
+      <a routerLink="/category/cookies" routerLinkActive="text-neutral-900 font-medium" class="hover:text-neutral-900 transition">Cookies</a>
+      <a routerLink="/category/muffins" routerLinkActive="text-neutral-900 font-medium" class="hover:text-neutral-900 transition">Muffins</a>
+      <a routerLink="/category/pies" routerLinkActive="text-neutral-900 font-medium" class="hover:text-neutral-900 transition">Pies</a>
+      <a routerLink="/category/tarts" routerLinkActive="text-neutral-900 font-medium" class="hover:text-neutral-900 transition">Tarts</a>
+      <a routerLink="/category/pastries" routerLinkActive="text-neutral-900 font-medium" class="hover:text-neutral-900 transition">Pastries</a>
+    </nav>
+    
+    <div class="flex items-center gap-x-2">
+      <!-- Search -->
+      <form
+        class="flex items-center gap-2 px-3 py-1.5 rounded-full
+              border border-neutral-200 bg-white
+              focus-within:border-pink-300 transition"
+        (ngSubmit)="handleSubmit()"
+      >
+        <mat-icon class="text-neutral-400 text-base">search</mat-icon>
+
+        <input
+          type="text"
+          [(ngModel)]="searchQuery"
+          name="search"
+          placeholder="Search"
+          class="w-40 bg-transparent text-sm outline-none placeholder:text-neutral-400"
+        />
+      </form>
+
+      <!-- Profile -->
+      <mat-icon>person</mat-icon>
+      <span>Login</span>
+    </div>
+
+
+  </div>
+</header>

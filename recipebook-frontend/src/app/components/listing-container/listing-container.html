@@ -1,0 +1,11 @@
+@if (recipes.length == 0) {
+    <p class="ml-14">No recipes available</p>
+}
+
+<div class="flex justify-center items-center p-2">
+    <div class="grid grid-cols-4 gap-8">
+        @for (recipe of recipes; track $index) {
+            <app-listing [recipe]="recipe"></app-listing>
+        }    
+    </div>
+</div>
