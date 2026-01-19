@@ -1,170 +1,64 @@
-<!-- @if (recipe) {
-    <div>
-        <p>{{recipe.name}}</p>
-        @if (recipe.description) {
-            <p>{{recipe.description}}</p>
-        }
-        @if (recipe.imgUrl) {
-            <img [src] = "recipe.imgUrl"/>
-        }
-        <p>Ingredients</p>
-        @for (ingr of recipe.ingredients; track $index) {
-            <p>{{($index + 1) + '. '+ ingr}}</p>
-        }
 
-        <p>Instructions</p>
-        @for (instr of recipe.instructions; track $index) {
-            <p>{{($index + 1) + '. '+ instr}}</p>
-        }
-        @if (recipe.prepTimeMinutes) {
-            <p>Preparation Time: {{recipe.prepTimeMinutes}} minutes</p> 
-        }
-
-        @if (recipe.cookTimeMinutes) {
-            <p>Cooking Time: {{recipe.cookTimeMinutes}} minutes</p>
-        }
-
-        @if (recipe.servings) {
-            <p>Servings: {{recipe.servings}}</p>
-        }
-
-        @if (recipe.tags && recipe.tags.length > 0) {
-        <div class="flex flex-wrap items-center gap-2">
-            <span class="font-semibold">Tags:</span>
-
-            @for (tag of recipe.tags; track $index) {
-            <span class="bg-gray-200 px-2 py-1 rounded text-sm">
-                {{ tag }}
-            </span>
-            }
-        </div>
-        }
-    </div>
-} @else {
-    <p>Invalid Recipe</p>
-} -->
-
-<!-- @if (recipe) {
-  <div class="max-w-4xl mx-auto p-6 space-y-6">
-
+@if (recipe | async; as recipe) {
+  <div>
+    <!-- Title -->
     <h1 class="text-3xl font-bold">{{ recipe.name }}</h1>
 
+    <!-- Description -->
     @if (recipe.description) {
-      <p class="text-gray-600 text-lg">
-        {{ recipe.description }}
-      </p>
+    <p class="text-gray-600 text-lg">
+      {{ recipe.description }}
+    </p>
     }
 
-    @if (recipe.imgUrl) {
+    <!-- Image -->
+     @if (recipe.imgUrl) {  
       <img
         [src]="recipe.imgUrl"
         [alt]="recipe.name"
-        class="w-full max-h-96 object-cover rounded-lg shadow"
-      />
-    }
+        class="w-full max-h-96 object-cover rounded-lg shadow"/>
+     }
 
+    <!-- Ingredients -->
     <section>
       <h2 class="text-xl font-semibold mb-2">Ingredients</h2>
       <ul class="list-decimal list-inside space-y-1">
-        @for (ingr of recipe.ingredients; track $index) {
-          <li>{{ ingr }}</li>
-        }
+        <li *ngFor="let ingr of recipe.ingredients">{{ ingr }}</li>
       </ul>
     </section>
 
+    <!-- Instructions -->
     <section>
       <h2 class="text-xl font-semibold mb-2">Instructions</h2>
       <ol class="list-decimal list-inside space-y-2">
-        @for (instr of recipe.instructions; track $index) {
-          <li>{{ instr }}</li>
-        }
+        <li *ngFor="let instr of recipe.instructions">{{ instr }}</li>
       </ol>
     </section>
 
+    <!-- Meta Info -->
     <section class="flex flex-wrap gap-4 text-sm text-gray-700">
-      @if (recipe.prepTimeMinutes) {
+      @if (recipe.prepTimeMinutes) { 
         <span><strong>Prep:</strong> {{ recipe.prepTimeMinutes }} min</span>
-      }
-
-      @if (recipe.cookTimeMinutes) {
+       }
+       @if (recipe.cookTimeMinutes) {
         <span><strong>Cook:</strong> {{ recipe.cookTimeMinutes }} min</span>
-      }
-
-      @if (recipe.servings) {
+       }
+       @if (recipe.servings) {
         <span><strong>Servings:</strong> {{ recipe.servings }}</span>
-      }
+       }
     </section>
 
     @if (recipe.tags?.length) {
       <div class="flex flex-wrap items-center gap-2">
         <span class="font-semibold">Tags:</span>
-
-        @for (tag of recipe.tags; track $index) {
-          <span class="bg-gray-200 px-3 py-1 rounded-full text-sm">
-            {{ tag }}
-          </span>
-        }
+        <span *ngFor="let tag of recipe.tags" class="bg-gray-200 px-3 py-1 rounded-full text-sm">
+          {{ tag }}
+        </span>
       </div>
     }
-
   </div>
 } @else {
   <div class="text-center text-red-500 font-semibold mt-10">
     Invalid Recipe
   </div>
-} -->
-
-<div *ngIf="recipe | async as recipe; else invalidRecipe" class="max-w-4xl mx-auto p-6 space-y-6">
-
-  <!-- Title -->
-  <h1 class="text-3xl font-bold">{{ recipe.name }}</h1>
-
-  <!-- Description -->
-  <p *ngIf="recipe.description" class="text-gray-600 text-lg">
-    {{ recipe.description }}
-  </p>
-
-  <!-- Image -->
-  <img *ngIf="recipe.imgUrl"
-       [src]="recipe.imgUrl"
-       [alt]="recipe.name"
-       class="w-full max-h-96 object-cover rounded-lg shadow"/>
-
-  <!-- Ingredients -->
-  <section>
-    <h2 class="text-xl font-semibold mb-2">Ingredients</h2>
-    <ul class="list-decimal list-inside space-y-1">
-      <li *ngFor="let ingr of recipe.ingredients">{{ ingr }}</li>
-    </ul>
-  </section>
-
-  <!-- Instructions -->
-  <section>
-    <h2 class="text-xl font-semibold mb-2">Instructions</h2>
-    <ol class="list-decimal list-inside space-y-2">
-      <li *ngFor="let instr of recipe.instructions">{{ instr }}</li>
-    </ol>
-  </section>
-
-  <!-- Meta Info -->
-  <section class="flex flex-wrap gap-4 text-sm text-gray-700">
-    <span *ngIf="recipe.prepTimeMinutes"><strong>Prep:</strong> {{ recipe.prepTimeMinutes }} min</span>
-    <span *ngIf="recipe.cookTimeMinutes"><strong>Cook:</strong> {{ recipe.cookTimeMinutes }} min</span>
-    <span *ngIf="recipe.servings"><strong>Servings:</strong> {{ recipe.servings }}</span>
-  </section>
-
-  <!-- Tags -->
-  <div *ngIf="recipe.tags?.length" class="flex flex-wrap items-center gap-2">
-    <span class="font-semibold">Tags:</span>
-    <span *ngFor="let tag of recipe.tags" class="bg-gray-200 px-3 py-1 rounded-full text-sm">
-      {{ tag }}
-    </span>
-  </div>
-
-</div>
-
-<ng-template #invalidRecipe>
-  <div class="text-center text-red-500 font-semibold mt-10">
-    Invalid Recipe
-  </div>
-</ng-template>
+}

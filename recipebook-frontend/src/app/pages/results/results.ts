@@ -1,10 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { ListingContainer } from '../../components/listing-container/listing-container';
 import { ActivatedRoute } from '@angular/router';
 import { Recipe } from '../../interfaces/recipe';
-import { Search } from '../../service/search/search';
 import { Observable, switchMap } from 'rxjs';
 import { CommonModule } from '@angular/common';
+import { RecipeService } from '../../service/recipe-service/recipe-service';
 
 @Component({
   selector: 'app-results',
@@ -13,18 +13,15 @@ import { CommonModule } from '@angular/common';
   styleUrl: './results.css',
 })
 export class Results implements OnInit {
-  resultRecipes$!: Observable<Recipe[]>; // note $ suffix for Observable
-
-  constructor(
-    private route: ActivatedRoute, 
-    private searchService: Search
-  ) {}
+  protected resultRecipes$!: Observable<Recipe[]>; // note $ suffix for Observable
+  private route: ActivatedRoute = inject(ActivatedRoute)
+  private recipeService: RecipeService = inject(RecipeService)
 
   ngOnInit() {
     this.resultRecipes$ = this.route.queryParams.pipe(
       switchMap(params => {
         const query = params['q']?.toLowerCase() || '';
-        return this.searchService.getResults(query);
+        return this.recipeService.getByNameContaining(query);
       })
     );
   }

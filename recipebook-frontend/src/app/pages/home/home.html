@@ -21,32 +21,32 @@
   <h2 class="text-3xl font-bold text-center mb-8">Explore by Category</h2>
   <div class="grid grid-cols-2 md:grid-cols-6 gap-6 px-4 md:px-16">
     <a href="/category/cakes" class="bg-pink-100 hover:bg-pink-200 rounded-lg p-4 text-center shadow transition">
-      <img src="https://images.unsplash.com/photo-1604908177520-3b54a1f1a2d6?crop=entropy&cs=tinysrgb&fit=max&h=150&w=150" 
+      <img src="https://ocakes.in/storage/app/public/images/item/item-642f5ad0783b8.jpg" 
            alt="Cakes" class="mx-auto mb-2 rounded-full w-32 h-32 object-cover"/>
       <p class="font-semibold text-lg">Cakes</p>
     </a>
-    <a href="/category/cookies" class="bg-yellow-100 hover:bg-yellow-200 rounded-lg p-4 text-center shadow transition">
-      <img src="https://images.unsplash.com/photo-1612909361417-1c2c2334ec5b?crop=entropy&cs=tinysrgb&fit=max&h=150&w=150" 
+    <a href="/category/cookies" class="bg-orange-100 hover:bg-yellow-200 rounded-lg p-4 text-center shadow transition">
+      <img src="https://t4.ftcdn.net/jpg/06/19/61/61/360_F_619616152_BumC1ltt7VQTeR6Vg3wq7q3p48hagh8K.jpg" 
            alt="Cookies" class="mx-auto mb-2 rounded-full w-32 h-32 object-cover"/>
       <p class="font-semibold text-lg">Cookies</p>
     </a>
         <a href="/category/muffins" class="bg-yellow-100 hover:bg-yellow-200 rounded-lg p-4 text-center shadow transition">
-      <img src="https://images.unsplash.com/photo-1612909361417-1c2c2334ec5b?crop=entropy&cs=tinysrgb&fit=max&h=150&w=150" 
+      <img src="https://dearcrissy.com/wp-content/uploads/2016/08/blueberry-muffins-lemon-glaze-26.jpg" 
            alt="Muffins" class="mx-auto mb-2 rounded-full w-32 h-32 object-cover"/>
       <p class="font-semibold text-lg">Muffins</p>
     </a>
-    <a href="/category/pies" class="bg-orange-100 hover:bg-orange-200 rounded-lg p-4 text-center shadow transition">
-      <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?crop=entropy&cs=tinysrgb&fit=max&h=150&w=150" 
+    <a href="/category/pies" class="bg-green-100 hover:bg-orange-200 rounded-lg p-4 text-center shadow transition">
+      <img src="https://www.allrecipes.com/thmb/ITzMWta04gWy7ri2zIWFYfMvr54=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/AR-76296-Meat-Pie-DDMFS-4x3-beauty-f987781548f14bfcb0cb282f598e4e60.jpg" 
            alt="Pies" class="mx-auto mb-2 rounded-full w-32 h-32 object-cover"/>
       <p class="font-semibold text-lg">Pies</p>
     </a>
-    <a href="/category/tarts" class="bg-green-100 hover:bg-green-200 rounded-lg p-4 text-center shadow transition">
-      <img src="https://images.unsplash.com/photo-1617196036232-417660d85f05?crop=entropy&cs=tinysrgb&fit=max&h=150&w=150" 
+    <a href="/category/tarts" class="bg-blue-100 hover:bg-green-200 rounded-lg p-4 text-center shadow transition">
+      <img src="https://t4.ftcdn.net/jpg/03/23/23/19/360_F_323231946_WTbknOfKQAsbzthcfUfwfxx9tTtPnPa9.jpg" 
            alt="Tarts" class="mx-auto mb-2 rounded-full w-32 h-32 object-cover"/>
       <p class="font-semibold text-lg">Tarts</p>
     </a>
-    <a href="/category/pastries" class="bg-yellow-100 hover:bg-yellow-200 rounded-lg p-4 text-center shadow transition">
-      <img src="https://images.unsplash.com/photo-1612909361417-1c2c2334ec5b?crop=entropy&cs=tinysrgb&fit=max&h=150&w=150" 
+    <a href="/category/pastries" class="bg-purple-100 hover:bg-yellow-200 rounded-lg p-4 text-center shadow transition">
+      <img src="https://davinehawaii.com/wp-content/uploads/2015/12/Coconut-Passion-Fruit-Puff-Pastry-Recipe.webp" 
            alt="Pastries" class="mx-auto mb-2 rounded-full w-32 h-32 object-cover"/>
       <p class="font-semibold text-lg">Pastries</p>
     </a>
@@ -57,12 +57,14 @@
 <section class="py-12 bg-pink-50">
   <h2 class="text-3xl font-bold text-center mb-8">Featured Recipes</h2>
   <div class="grid grid-cols-1 md:grid-cols-3 gap-8 px-4 md:px-16">
-    <div *ngFor="let recipe of featuredRecipes" class="bg-white rounded-lg shadow-lg overflow-hidden hover:scale-105 transform transition">
-      <img [src]="recipe.imgUrl" [alt]="recipe.name" class="w-full h-48 object-cover"/>
-      <div class="p-4">
-        <h3 class="font-semibold text-xl mb-2">{{ recipe.name }}</h3>
-        <p class="text-gray-600 text-sm">{{ recipe.description }}</p>
+    @for (recipe of featuredRecipes; track $index) {
+      <div class="bg-white rounded-lg shadow-lg overflow-hidden hover:scale-105 transform transition">
+        <img [src]="recipe.imgUrl" [alt]="recipe.name" class="w-full h-48 object-cover"/>
+        <div class="p-4">
+          <h3 class="font-semibold text-xl mb-2">{{ recipe.name }}</h3>
+          <p class="text-gray-600 text-sm">{{ recipe.description }}</p>
+        </div>
       </div>
-    </div>
+    }
   </div>
 </section>

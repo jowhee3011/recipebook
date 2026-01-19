@@ -4,6 +4,7 @@ import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Observable, switchMap } from 'rxjs';
+import { RecipeService } from '../../service/recipe-service/recipe-service';
 
 @Component({
   selector: 'app-details',
@@ -13,15 +14,15 @@ import { Observable, switchMap } from 'rxjs';
 })
 export class Details implements OnInit {
   recipe!: Observable<Recipe>;
-  recipe_id : Number | undefined
-  private http = inject(HttpClient);
+  recipe_id : Number | undefined;
   private route = inject(ActivatedRoute);
+  private recipeService: RecipeService = inject(RecipeService)
 
   ngOnInit() {
     this.recipe = this.route.paramMap.pipe(
       switchMap(params => {
         this.recipe_id = Number(params.get('id')) ?? 0;
-        return this.http.get<Recipe>(`http://localhost:8080/recipes/${this.recipe_id}`);
+        return this.recipeService.getById(Number(this.recipe_id));
       })
     );
   }

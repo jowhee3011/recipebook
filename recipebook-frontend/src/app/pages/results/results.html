@@ -1,12 +1,9 @@
-<!-- <h2 class="text-xl ml-14 font-semibold">Results</h2>
-<app-listing-container [recipes]="resultRecipes"></app-listing-container> -->
-
-<div *ngIf="resultRecipes$ | async as resultsRecipes; else loading">
-    <h2 class="text-xl ml-14 font-semibold">Results</h2>
-    <app-listing-container [recipes]="resultsRecipes"></app-listing-container>
-</div>  
-
-<ng-template #loading>
-<p>Loading search results...</p>
-</ng-template>
+@if (resultRecipes$ | async; as resultsRecipes) {
+    <div>
+        <h2 class="text-xl ml-14 font-semibold">Results</h2>
+        <app-listing-container [recipes]="resultsRecipes"></app-listing-container>
+    </div>
+} @else {
+    <p>Loading search results...</p>
+}
 
