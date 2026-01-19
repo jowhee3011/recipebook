@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { Search } from './search';
+import { RecipeService } from './recipe-service';
 
-describe('Search', () => {
-  let service: Search;
+describe('RecipeService', () => {
+  let service: RecipeService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(Search);
+    service = TestBed.inject(RecipeService);
   });
 
   it('should be created', () => {
